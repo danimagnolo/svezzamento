@@ -265,12 +265,17 @@ const V = {
   },
   emergenza(id) {
     const gr = id ? id === 'grande' : mesi() !== null && mesi() >= 12, lo = g('lo', 'la'), le = g('gli', 'le'), o = g('o', 'a');
-    return `<div class="em"><div class="su" style="padding:0"><a href="#oggi" data-in><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L3 9l7 7"/></svg>Indietro</a></div><h1>Non respira, non tossisce, non piange?</h1><p>Se tossisce o piange, l’aria passa. Lascia${lo} tossire e resta${le} accanto.</p><a class="b" href="tel:144">Chiama il 144</a></div>
+    return `<div class="em"><div class="su" style="padding:0"><a href="#oggi" data-in><svg viewBox="0 0 12 18" width="12" height="18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2L3 9l7 7"/></svg>Indietro</a></div><h1>Non respira, non tossisce, non piange?</h1><p>Se tossisce o piange, l’aria passa. Lascia${lo} tossire e resta${le} accanto.</p><a class="b" href="tel:144">Chiama il 144</a><button class="b gui" type="button" data-ritmo="${gr ? 'grande' : 'piccolo'}">Guidami nel ritmo</button></div>
     <div class="pad" style="padding-block:14px 12px"><div class="sc" style="display:grid;grid-template-columns:1fr 1fr" role="group" aria-label="Età"><button type="button" data-em="piccolo" aria-pressed="${!gr}">Meno di 1 anno</button><button type="button" data-em="grande" aria-pressed="${gr}">Più di 1 anno</button></div></div>
-    <ol class="st"><li><span><b>Fai chiamare il 144</b>Se non c’è nessuno, chiama in vivavoce e comincia subito.</span></li>
-    ${gr ? `<li><span><b>5 colpi fra le scapole</b>Piega${lo} in avanti, sostenendo il petto. Colpisci con il palmo della mano.</span></li><li><span><b>5 spinte sull’addome</b>Da dietro, pugno fra ombelico e sterno. Spingi verso di te e in alto.</span></li>` : `<li><span><b>5 colpi fra le scapole</b>A pancia in giù sull’avambraccio, testa più in basso del corpo, mandibola sostenuta. Colpisci con il palmo.</span></li><li><span><b>5 compressioni sul torace</b>Gira${lo} sulla schiena, sulle tue ginocchia. Mani intorno al torace e due pollici sulla metà inferiore dello sterno.</span></li>`}
-    <li><span><b>Alterna 5 e 5</b>Continua finché tossisce, piange o respira.</span></li><li><span><b>Se perde conoscenza</b>Inizia la rianimazione e segui la voce del 144.</span></li></ol>
-    <section style="padding-top:10px;display:grid;gap:12px"><p><b>Niente dita alla cieca in bocca.</b> Dopo le manovre falla sempre visitare, anche se sta bene.</p><p class="muto">Sequenza secondo le linee guida europee ERC 2025. Leggerla non basta, le manovre si imparano in un corso di primo soccorso pediatrico. Il 144 vale in Svizzera, in Italia si chiama il 112.</p></section>`.replace('falla sempre', 'fal' + lo + ' sempre');
+    <ol class="st"><li><div><b>Fai chiamare il 144</b>Se non c’è nessuno, chiama in vivavoce e comincia subito.</div></li>
+    ${gr ? `<li><div><b>5 colpi fra le scapole</b>Piega${lo} in avanti, con una mano che sostiene il petto. Colpisci con il palmo dell’altra.${Manovre.schienaBambino}</div></li><li><div><b>5 spinte sull’addome</b>Da dietro, pugno fra ombelico e sterno, l’altra mano sopra. Tira con forza verso di te e in alto.${Manovre.addomeBambino}</div></li>` : `<li><div><b>5 colpi fra le scapole</b>A pancia in giù sull’avambraccio, appoggiato alla coscia. Testa più in basso del corpo, mandibola sostenuta, bocca libera. Colpisci con il palmo.${Manovre.schienaLattante}</div></li><li><div><b>5 compressioni sul torace</b>Gira${lo} sulla schiena, sulle tue ginocchia. Mani intorno al torace e due pollici sulla metà inferiore dello sterno. Premi con decisione.${Manovre.toraceLattante}</div></li>`}
+    <li><div><b>Alterna 5 e 5</b>Continua finché tossisce, piange o respira.</div></li></ol>
+    <section style="padding-top:22px"><h2>Se perde conoscenza</h2><p style="margin-top:8px">Il 144 dev’essere in linea, in vivavoce. Appoggia${lo} su un piano rigido. Se vedi il boccone in bocca toglilo, altrimenti non cercarlo con le dita.</p></section>
+    <ol class="st" style="padding-top:10px"><li><div><b>5 soffi</b>${gr ? 'Testa un poco all’indietro e mento sollevato. Chiudi il naso, copri la bocca con la tua e soffia per un secondo.' : 'Testa diritta e mento appena sollevato. Copri con la tua bocca la sua bocca e il naso insieme e soffia per un secondo.'} Il petto deve alzarsi.${gr ? Manovre.soffioBambino : Manovre.soffioLattante}</div></li>
+    <li><div><b>30 compressioni, poi 2 soffi</b>${gr ? 'Palmo di una mano sulla metà inferiore dello sterno, braccio teso.' : 'Due pollici sulla metà inferiore dello sterno, mani intorno al torace.'} Premi per almeno un terzo del torace, circa due volte al secondo, e lascia${lo} risalire ogni volta.${gr ? Manovre.massaggioBambino : Manovre.massaggioLattante}</div></li>
+    <li><div><b>Non fermarti</b>Ripeti 30 e 2 finché respira o arrivano i soccorsi.<button class="b p" style="margin-top:12px" type="button" data-ritmo="${gr ? 'grande' : 'piccolo'}" data-rcp>Guidami nella rianimazione</button></div></li></ol>
+    <section style="padding-top:24px;display:grid;gap:12px"><h2>Il video</h2><p>Guardalo adesso, con calma. In emergenza segui i disegni, che funzionano anche senza rete.</p><div id="video"><button class="b" type="button" data-video="${gr ? 'qenuc4AHE3Q' : '7gORxq1Kwr8'}">Guarda le manovre ${gr ? 'sopra l’anno' : 'sotto l’anno'}</button></div><p class="muto">${gr ? '' : 'Nel video le compressioni si fanno con il palmo di una mano. I disegni seguono le linee guida europee, che per i lattanti indicano i due pollici. '}Dr. Marco Squicciarini, giugno 2026. Il video sta su YouTube e serve la rete.</p></section>
+    <section style="padding-top:24px;display:grid;gap:12px"><p><b>Niente dita alla cieca in bocca.</b> Dopo le manovre falla sempre visitare, anche se sta bene.</p><p class="muto">Sequenza secondo le linee guida europee ERC 2025. Chi ha seguito un corso di rianimazione pediatrica usa 15 compressioni e 2 soffi. Disegni e video non bastano, le manovre si imparano con un istruttore e un manichino. Il 144 vale in Svizzera, in Italia si chiama il 112.</p></section>`.replace('falla sempre', 'fal' + lo + ' sempre');
   }
 };
 const FRU = new Set(['Banana', 'Mela', 'Fragole', 'Uva', 'Avocado']);
@@ -326,6 +331,21 @@ $('fvoce').addEventListener('submit', e => { e.preventDefault(); altroCibo(); co
 $('vx').onclick = () => { Dati.metti('voci', W.id, null); $('dvoce').close(); mostra(true); di('Tolto dal diario'); };
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if ((e.target === d && d.id !== 'dvoce') || e.target.closest('[data-chiudi]')) d.close(); }));
 
+/* Guida a mani libere: i disegni si alternano da soli e lo schermo resta acceso */
+let gt = [], luce = null;
+const fermaGuida = () => { gt.forEach(clearTimeout); gt = []; };
+function guidami(gr, rcp) {
+  const D = $('dritmo'), M = Manovre, lo = g('lo', 'la');
+  const scena = (titolo, sotto, svg, sec, poi, passo) => { fermaGuida(); $('rt').textContent = titolo; $('rs').textContent = sotto; $('rf').innerHTML = svg; const k = $('rf').querySelector('.mn-k'); if (passo && k) { let n = 0; const su = () => { k.textContent = Math.min(++n, passo[0]); if (n < passo[0]) gt.push(setTimeout(su, passo[1])); }; su(); } gt.push(setTimeout(poi, sec * 1000)); };
+  const colpi = () => scena('5 colpi fra le scapole', gr ? 'Piegat' + g('o', 'a') + ' in avanti, sostieni il petto' : 'Testa in basso, mandibola sostenuta', gr ? M.schienaBambino : M.schienaLattante, 6, () => scena(gr ? 'Mettiti dietro' : `Gira${lo} sulla schiena`, gr ? 'Pugno fra ombelico e sterno' : 'Due pollici sullo sterno, mani intorno al torace', gr ? M.addomeBambino.replace(/class="mn"/, 'class="mn mn-fermo"') : M.toraceLattante.replace(/class="mn"/, 'class="mn mn-fermo"'), 2.5, spinte));
+  const spinte = () => scena(gr ? '5 spinte sull’addome' : '5 compressioni sul torace', gr ? 'Verso di te e in alto' : 'Premi con decisione, poi rilascia', gr ? M.addomeBambino : M.toraceLattante, 6, () => scena(gr ? 'Di nuovo in avanti' : `Gira${lo} di nuovo a pancia in giù`, 'Se non ha ancora ripreso a respirare', (gr ? M.schienaBambino : M.schienaLattante).replace(/class="mn"/, 'class="mn mn-fermo"'), 2.5, colpi));
+  const soffi = n => scena(`${n} soffi`, gr ? 'Naso chiuso, il petto deve alzarsi' : 'Bocca e naso insieme, il petto deve alzarsi', gr ? M.soffioBambino : M.soffioLattante, n * 3, premi, [n, 3000]);
+  const premi = () => scena('30 compressioni', 'Forte e veloce, poi rilascia', gr ? M.massaggioBambino : M.massaggioLattante, 16.9, () => soffi(2), [30, 545.4]);
+  $('rx').textContent = rcp ? 'Torna alle manovre' : 'Ha perso conoscenza'; $('rx').onclick = () => guidami(gr, !rcp); $('rfine').textContent = rcp ? 'Continua finché respira o arrivano i soccorsi.' : 'Fermati appena tossisce, piange o respira.';
+  if (!D.open) { D.showModal(); navigator.wakeLock?.request('screen').then(l => { luce = l; if (!D.open) l.release(); }).catch(() => {}); } if (rcp) soffi(5); else colpi();
+}
+$('dritmo').addEventListener('close', () => { fermaGuida(); $('rf').innerHTML = ''; luce?.release().catch(() => {}); luce = null; });
+
 /* Per chi è il piatto */
 let fem = 0; const femDis = () => document.querySelectorAll('#feta [data-f]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.f === fem));
 $('feta').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { fem = +b.dataset.f; femDis(); } });
@@ -350,6 +370,8 @@ $('m').addEventListener('click', e => {
   else if (d.metti) { const id = idP(), L = [...pasto(id)]; L['GRVO'.indexOf(CIBI[d.metti].g)] = d.metti; Dati.metti('piatti', id, { ...(Dati.prendi('piatti', id) || {}), c: L }); location.hash = 'oggi'; di(`${CIBI[d.metti].n} ${S.pasto === 'cena' ? 'nella cena' : 'nel pranzo'} di oggi`); return; }
   else if ('eta' in d) { const x = bimbo(); fem = x.f ? 1 : 0; femDis(); $('dnato').value = x.nato || ''; $('dnato').max = oggi(); $('dsegni').hidden = !iniziato(); $('deta').showModal(); return; }
   else if ('via' in d) { Dati.metti('base', 'inizio', oggi()); mostra(); return; }
+  else if ('ritmo' in d) return guidami(d.ritmo === 'grande', 'rcp' in d);
+  else if (d.video) { $('video').innerHTML = navigator.onLine ? `<iframe title="Video delle manovre" src="https://www.youtube-nocookie.com/embed/${d.video}?autoplay=1&rel=0&playsinline=1&hl=it" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="muto" style="margin-top:8px">Se non parte, <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${d.video}">aprilo su YouTube</a>.</p>` : '<p>Per il video serve la rete. I disegni qui sopra funzionano lo stesso.</p>'; return; }
   else if (d.em) { location.replace('#emergenza-' + d.em); return; }
   else return;
   salva(); mostra(true);
@@ -363,10 +385,11 @@ $('q').addEventListener('keydown', e => { if (e.key === 'Enter') { const a = doc
 let eraLibro = /^#(libro|guida|pagina|cerca)/.test(location.hash);
 addEventListener('hashchange', () => { const ora1 = /^#(libro|guida|pagina|cerca)/.test(location.hash); if (ora1 !== eraLibro) { $('q').value = ''; eraLibro = ora1; } mostra(); if (Date.now() - alle > 400) $('msg').classList.remove('si'); });
 /* a mezzanotte cambia il giorno, anche se l'app è rimasta aperta */
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && giorno !== oggi()) { giorno = oggi(); S.pasto = new Date().getHours() < 15 ? 'pranzo' : 'cena'; if (!document.querySelector('dialog[open]')) mostra(true); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && giorno !== oggi()) { giorno = oggi(); S.pasto = new Date().getHours() < 15 ? 'pranzo' : 'cena'; if (!document.querySelector('dialog[open]') && !/^emergenza/.test(ora)) mostra(true); } });
 /* novità dallo spazio privato: il diario di un altro telefono, il libro appena scaricato, le foto */
 Dati.su(async che => {
-  if (che === 'dati/libro.json' || che === 'libro.json') { await apriLibro(); return mostra(/^pagina/.test(ora) ? false : true); }
+  if (/^emergenza/.test(ora) && !/^dati|libro/.test(che)) return; /* niente ridisegni mentre si seguono le manovre */
+  if (che === 'dati/libro.json' || che === 'libro.json') { await apriLibro(); if (/^emergenza/.test(ora)) return; return mostra(/^pagina/.test(ora) ? false : true); }
   if (/^dati\/foto/.test(che)) { const i = +/\d+/.exec(che)[0] - 1; PAC[i] = await Dati.file(`foto-${i + 1}.bin`); document.querySelectorAll('img[data-foto]:not([src])').forEach(x => { const u = foto(+x.dataset.foto); if (u) x.src = u; }); if (ora === 'libro') mostra(true); return; }
   if (/^pagina/.test(ora)) return nastro(); if (document.activeElement === $('q') || document.querySelector('#dvoce[open],#deta[open]')) return; mostra(true);
 });
