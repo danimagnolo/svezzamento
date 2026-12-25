@@ -1,0 +1,2 @@
+qr.js       qrcode-generator di Kazuhiko Arase, licenza MIT
+font        Atkinson Hyperlegible Next e Averia Serif Libre, SIL Open Font License 1.1
